@@ -64,19 +64,36 @@ This command gets a raw transaction as an input and returns the transaction hash
 
 **Important:** This command does not accept a BIP44 path. We need to call "Get Public Key" first so the path will be stored and that account will be used for signing
 
+The maximum data packet size is 250 bytes. So, if the transaction is bigger than this it must be split in chunks.
+
 ***Description***:
 
 - **Command**
 
 | *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
 |-------|--------|------|------|------|------|
-| 0xAE  |  0x04  |      |      |      |      |
+| 0xAE  |  0x04  |  P1  | 0x00 |   N  |      |
+
+- **P1**
+
+| *Description*    | *Value*  |
+|------------------|----------|
+| First Txn Part   |   0x01   |
+| Last Txn Part    |   0x02   |
+
+If the transaction fits into a single packet then P1 should be `0x03`
 
 - **Input data**
 
 | *Description*    | *Length* |
 |------------------|----------|
-| Transaction      |    N     |
+| Transaction part |    N     |
+
+If the transaction size is < 250, then it can be sent entirely in a single packet.
+
+Otherwise each chunk must be sent in a separate APDU.
+
+`N` is the size of the data being sent.
 
 - **Output data**
 
