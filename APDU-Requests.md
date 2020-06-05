@@ -33,7 +33,27 @@ More about [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawik
 
 ## Implemented APDUs:
 
-### 1. Get Public Key
+### 1. Get App Version
+
+This command returns the version of Ledger app.
+
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+| 0xAE  |  0x01  |   0  |   0  |   0  |      |
+
+- **Output data**
+
+| *Description*       | *Length* |
+|---------------------|----------|
+| App Major version   |    1     |
+| App Minor version   |    1     |
+
+
+### 2. Get Public Key
 
 This command returns the compressed public key for the given BIP44 path.
 
@@ -58,7 +78,30 @@ This command returns the compressed public key for the given BIP44 path.
 | Public key    |    33     |
 
 
-### 2. Sign Transaction
+### 3. Display Account Address
+
+This command is used to display the account address on the device screen.
+
+The client application must first select the account using the `Get Public Key` command.
+
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+| 0xAE  |  0x03  |   0  |   0  |   0  |      |
+
+- **Input data**
+
+none
+
+- **Output data**
+
+none
+
+
+### 4. Sign Transaction
 
 This command gets a raw transaction as an input and returns the transaction hash and the signature
 
@@ -103,26 +146,6 @@ Otherwise each chunk must be sent in a separate APDU.
 | Signature     | variable  |
   
 If the signing process is canceled by the user then we get **0x6982** as an error status code
-
-
-### 3. Get App Version
-
-This command returns the version of Ledger app.
-
-***Description***:
-
-- **Command**
-
-| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
-|-------|--------|------|------|------|------|
-| 0xAE  |  0x01  |   0  |   0  |   0  |      |
-
-- **Output data**
-
-| *Description*       | *Length* |
-|---------------------|----------|
-| App Major version   |    1     |
-| App Minor version   |    1     |
 
 
 
